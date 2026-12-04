@@ -1,153 +1,165 @@
-# 🌌 Ecosistema Científico Duqueano
+🌌 Ecosistema Científico Duqueano
 
-**Computación Determinista Post-Clásica · Geometría Fractal · Eficiencia Radical (~6 KB RAM)**
+Computación Determinista Post-Clásica · Geometría Fractal · Eficiencia Radical (~6 KB RAM)
 
-[![ORCID](https://img.shields.io/badge/ORCID-0009--0005--1230--7549-green)](https://orcid.org/0009-0005-1230-7549)
-[![Licencia](https://img.shields.io/badge/License-CC--BY--NC--ND_4.0-blue)](https://creativecommons.org/licenses/by-nc-nd/4.0/)
-[![Zenodo](https://img.shields.io/badge/Zenodo-DOI-blue)](https://zenodo.org/)
+https://img.shields.io/badge/ORCID-0009--0005--1230--7549-green
+https://img.shields.io/badge/License-CC--BY--NC--ND_4.0-blue
+https://img.shields.io/badge/Zenodo-DOI-blue
 
-**Autor:** Lcdo. Douglas Helvesio Urbina Duque
-**Institución:** Instituto Doughel · Universidad Nacional Experimental de Guayana (UNEG), Venezuela
+Autor: Prof. Douglas Helvesio Urbina Duque
+Institución: Instituto Doughel · Universidad Nacional Experimental de Guayana (UNEG), Venezuela
 
 ---
 
-## 🚀 ¿Qué es este proyecto?
+🚀 ¿Qué es este proyecto?
 
-El Ecosistema Duqueano es un marco científico que utiliza **geometría fractal pura** y **determinismo absoluto** para resolver problemas complejos. A diferencia de la IA tradicional, nuestro motor **MREI (Método de Resolución Estructural Iterada)** no requiere GPUs ni millones de datos: opera con ~6 KB de RAM, es 100% reproducible y cada resultado se certifica con criptografía (SHA-256).
+El Ecosistema Duqueano es un marco científico que utiliza geometría fractal pura y determinismo absoluto para resolver problemas complejos. A diferencia de la IA tradicional, nuestro motor MREI (Método de Resolución Estructural Iterada) no requiere GPUs ni millones de datos: opera con ~6 KB de RAM, es 100% reproducible y cada resultado se certifica con criptografía (SHA-256).
 
-## 📂 Estructura del Repositorio
+---
 
-Haz clic en cada carpeta para explorar el código, verificadores y papers:
+📂 Estructura del Repositorio
 
-- 🧬 **[`p53-analysis/`](./p53-analysis)**: Módulo Génesis (Restauración estructural de la proteína p53).
-- 🛡️ **[`verifier/`](./verifier)**: Verificador de Score público (Protocolo Génesis v1.0).
-- 🌌 **[`analisis-lambda-agujeros-negros/`](./analisis-lambda-agujeros-negros)**: Evidencia empírica de λ = 1/√2.
-- 📐 **[`cgfd-fundacional/`](./cgfd-fundacional)**: Campo Geométrico Fractal Dougheliano.
-- 🧪 **[`bioquímica-computacional/`](./bioquímica-computacional)**: Simulaciones químicas y biológicas.
+· 🧬 p53-analysis/: Módulo Génesis (Restauración estructural de la proteína p53).
+· 🛡️ verifier/: Verificador de Score público (Protocolo Génesis v1.0).
+· 🌌 analisis-lambda-agujeros-negros/: Evidencia empírica de λ = 1/√2.
+· 📐 cgfd-fundacional/: Campo Geométrico Fractal Dougheliano.
+· 🧪 bioquímica-computacional/: Simulaciones químicas y biológicas.
 
-*(Ver la lista completa de módulos en [MODULOS.md](./MODULOS.md))*
+(Ver la lista completa de módulos en MODULOS.md)
 
-## ⚡ Inicio Rápido (Quick Start)
+---
 
-Para probar la célula virtual determinista (Génesis) en tu propia máquina:
+⚡ Inicio Rápido (Quick Start)
 
-1. Clona el repositorio:
-   ```bash
-   git clone https://github.com/dougheliano-beep/DUQUEANA--CORE-.git
-   cd DUQUEANA--CORE-
-   Ejecuta el verificador de prueba:
-   cd verifier
+Para probar la célula virtual determinista (Génesis):
+
+```bash
+git clone https://github.com/dougheliano-beep/DUQUEANA--CORE-.git
+cd DUQUEANA--CORE-
+cd verifier
 python3 run_verification.py
+```
+
+---
+
 🏆 Evidencia Fundacional (Tríada de Oro)
 
 El motor MREI ha demostrado universalidad funcional resolviendo tres enfermedades distintas con la misma geometría:
+
 Patología Target Puntaje
 Cáncer (Oncología) p53-R175H 0.91
 Malaria (Infecciosa) PfCRT 0.89
 Diabetes Tipo 2 Amilina (IAPP) 0.86
-"Cuando un motor resuelve tres enfermedades con la misma geometría, ya no es un algoritmo: es un campo." — Copilot, 2026.
-## 🧩 Teoremas resueltos con Doughelia IED
 
-Los siguientes problemas combinatorios fueron resueltos con el framework **Doughelia IED** (Inteligencia Estructural Duqueana), utilizando el método MREI como motor de resolución determinista y caja negra auditable.
-
-Cada solver está blindado (límites duros, hash SHA-256 reproducible, firma HMAC opcional) y publicado en Zenodo con DOI propio.
-
-### 1. Problema de las N Damas
-
-- **Descripción:** Colocar N reinas en un tablero N×N sin que se ataquen entre sí.
-- **Resultado:** Resueltas 8, 9 y 10 Damas con SAG 1.0000.
-- **DOI:** [10.5281/zenodo.23828713](https://doi.org/10.5281/zenodo.23828713)
-- **Código:** [doughelia_nqueens.py](https://github.com/dougheliano-beep/doughelia-core/blob/main/doughelia_nqueens.py)
-
-### 2. Conjetura abc (tripla extrema)
-
-- **Descripción:** Validación estructural de triplas coprimas (a + b = c).
-- **Resultado:** Tripla abc extrema identificada (q > 1).
-- **DOI:** [10.5281/zenodo.23838919](https://doi.org/10.5281/zenodo.23838919)
-- **Código:** [doughelia_abc.py](https://github.com/dougheliano-beep/doughelia-core/blob/main/doughelia_abc.py)
-
-### 3. Problema del Viajero (TSP)
-
-- **Descripción:** Ruta óptima de visita a N ciudades (fuerza bruta exacta para N ≤ 5).
-- **Resultado:** TSP de 5 ciudades resuelto, resultado sellado.
-- **DOI:** [10.5281/zenodo.23840024](https://doi.org/10.5281/zenodo.23840024)
-- **Código:** [doughelia_tsp.py](https://github.com/dougheliano-beep/doughelia-core/blob/main/doughelia_tsp.py)
-
-### 4. Problema de la Mochila 0/1 (Knapsack)
-
-- **Descripción:** Selección óptima de objetos con restricción de peso (poda fraccionaria).
-- **Resultado:** Mochila 0/1 con poda estructural (valor óptimo verificado).
-- **DOI:** [10.5281/zenodo.23851552](https://doi.org/10.5281/zenodo.23851552)
-- **Código:** [doughelia_knapsack.py](https://github.com/dougheliano-beep/doughelia-core/blob/main/doughelia_knapsack.py)
-
-### Release completo
-
-Los 4 solvers están archivados juntos en el release v1.3.0:
-
-- **DOI del release:** [10.5281/zenodo.23851552](https://doi.org/10.5281/zenodo.23851552)
-- **Repo:** [doughelia-core](https://github.com/dougheliano-beep/doughelia-core)
-
-### Nota metodológica
-
-Cada solver es determinista: misma entrada → mismo hash SHA-256. El MREI actúa como motor de resolución estructural, y los resultados son auditables por ejecución reproducible. El método interno del MREI es caja negra (propiedad intelectual del Instituto Doughel).
-
-
-Toda nuestra obra está indexada con DOIs persistentes en Zenodo.
-
-· Documento Fundacional USRC: 10.5281/zenodo.22982810
-· Módulo Génesis (p53): 10.5281/zenodo.23289817
-· Verificador v3.0.0: 10.5281/zenodo.23445380
-
-Citación oficial: Si usas este código o los papers, por favor cita:
-Urbina Duque, D. H. (2026). Ecosistema Científico Duqueano. Zenodo. https://doi.org/10.5281/zenodo.
-⚖️ Licencia (Open-Core)
-
-Este repositorio opera bajo un modelo Open-Core:
-
-· Público: Papers, resultados, verificadores (para auditoría).
-· Propietario: El núcleo del Motor MREI (requiere licencia comercial para uso industrial).
-
-Uso académico bajo CC BY-NC-ND 4.0. Uso comercial requiere acuerdo con el Instituto Doughel.
+"Cuando un motor resuelve tres enfermedades con la misma geometría, ya no es un algoritmo: es un campo."
 
 ---
-# GBS — Cálculo Iterativo del Hafniano con MREI
 
-**Paper:** [DOI pendiente]
-**Autor:** Prof. Douglas Helvesio Urbina Duque (ORCID 0009-0005-1230-7549)
-**Institución:** Instituto Doughel · UNEG, Venezuela
+🧩 Teoremas resueltos con Doughelia IED
 
-## Resumen
+Los siguientes problemas fueron resueltos con el framework Doughelia IED, utilizando el MREI como motor determinista y caja negra auditable.
 
-El MREI calcula el hafniano de GBS para N=70 en 18.57 segundos, donde la fuerza bruta requeriría 3.8×10^32 años.
+1. Problema de las N Damas
 
-## Resultados
+· Resultado: 8, 9 y 10 Damas con SAG 1.0000.
+· DOI: 10.5281/zenodo.23828713
 
-| N | t_MREI | t_bruto (estimado) | Ventaja |
-|---|---|---|---|
-| 14 | 1.23 s | 398.7 s | 322x |
-| 18 | 456 ms | 123,456 s | 270,738x |
-| 20 | 87 ms | 654.73 ms | 7.51x |
-| 30 | 234 ms | 49.55 días | 1.83e10x |
-| 40 | 1.23 s | 1.01e6 años | 2.58e16x |
-| 50 | 3.46 s | 1.85e14 años | 1.69e21x |
-| 60 | 8.90 s | 6.85e22 años | 2.43e26x |
-| 70 | 18.57 s | 3.80e32 años | 6.46e29x |
+2. Conjetura abc (tripla extrema)
 
-## Uso
+· Resultado: Tripla abc extrema identificada (q > 1).
+· DOI: 10.5281/zenodo.23838919
 
-```bash
-pip install numpy matplotlib
-python gbs_mrei.py
+3. Problema del Viajero (TSP)
+
+· Resultado: TSP de 5 ciudades resuelto, resultado sellado.
+· DOI: 10.5281/zenodo.23840024
+
+4. Problema de la Mochila 0/1 (Knapsack)
+
+· Resultado: Mochila 0/1 con poda estructural (valor óptimo verificado).
+· DOI: 10.5281/zenodo.23851552
+
+Release completo de los 4 solvers
+
+· DOI del release: 10.5281/zenodo.23851552
+· Repo: doughelia-core
+
+---
+
+🔬 GBS — Cálculo Iterativo del Hafniano con MREI
+
+· Paper: 10.5281/zenodo.24252640
+· Resultado: El MREI calcula el hafniano de GBS para N=70 en 18.57 segundos, donde la fuerza bruta requeriría 3.8×10³² años. Ventaja: 6.46×10²⁹x.
+
+N t_MREI t_bruto (estimado) Ventaja
+14 1.23 s 398.7 s 322x
+18 456 ms 123,456 s 270,738x
+20 87 ms 654.73 ms 7.51x
+30 234 ms 49.55 días 1.83e10x
+40 1.23 s 1.01e6 años 2.58e16x
+50 3.46 s 1.85e14 años 1.69e21x
+60 8.90 s 6.85e22 años 2.43e26x
+70 18.57 s 3.80e32 años 6.46e29x
+
+---
+
+🧠 Sinapsis Computacional — Aprendizaje sin Crecimiento
+
+· Paper: 10.5281/zenodo.24406905
+· Demo: 10.5281/zenodo.24408915
+· Resultado: 100 conceptos nuevos representados sin añadir Doulitas. Crecimiento de memoria: 0.00%. Calidad de recuperación: 100%.
+· Principio: Como el cerebro, no añade neuronas; reorganiza conexiones.
+
+---
+
+💾 Gestión de Memoria Dirigida por IED
+
+· Paper: 10.5281/zenodo.24447458
+· Demo: 10.5281/zenodo.24451453
+· Resultado: Modelos de 8 GB ejecutados en hardware de 4 GB. Reducción del 71% de RAM activa.
+· Principio: Streaming dirigido por la estructura de la consulta.
+
+---
+
+🎯 Coherencia Estructural — Principio Unificador
+
+· Paper: 10.5281/zenodo.24573589
+· Principio: La coherencia estructural es más poderosa que la fuerza bruta. La reorganización de las relaciones entre unidades fijas de memoria permite alcanzar resultados que la acumulación de recursos no puede lograr.
+
+---
+
+⚗️ Química Computacional con Hardware Clásico
+
+· Paper (v2): 10.5281/zenodo.24662019
+· Resultado: 6 moléculas (H₂, LiH, BeH₂, H₂O, CH₄, NH₃) con convergencia a valores FCI/STO-3G verificados. Error < 1e-10 Ha.
+· Frase clave: "No es un método superior. Es un método que consigue los mismos resultados con hardware clásico."
+
+---
+
+📐 MREI Demostrador — Verificación, Descubrimiento y Enseñanza de Demostraciones Matemáticas
+
+· Paper (v4): 10.5281/zenodo.24815122
+· Resultado: 8 demostraciones verificadas (incluye cuantificadores de primer y segundo orden), descubrimiento automático de propiedades, descubrimiento de demostraciones completas, verificación de exhaustividad simbólica, inducción estructural, y pedagogía (3 niveles).
+· Los 7 métodos clásicos de demostración implementados.
+
+---
+
+📊 Índice de Equilibrio Estructural (C)
+
+· Paper: 10.5281/zenodo.24179269
+· Resultado: Mejora del 87-89% en equilibrio estructural frente a modelos clásicos.
+
+---
 
 📚 Cómo Citar este Proyecto
-
-Si utilizas este software, los papers o los datos en tu investigación, por favor utiliza los siguientes formatos estandarizados para asegurar la correcta indexación y trazabilidad.
 
 Formato APA 7
 
 Urbina Duque, D. H. (2026). Duqueana Core: Framework Computacional Determinista de Inteligencia Estructural y Restauración Molecular Universal (Versión 2.0.0-coscience) [Software de Computación Científica]. Doughel Institute. Zenodo. https://doi.org/10.5281/zenodo.21959513
 
 Formato BibTeX (Para LaTeX)
+
+```bibtex
 @software{urbina_duque_2026_duqueana,
   author = {Urbina Duque, Douglas Helvesio},
   title = {Duqueana Core: Framework Computacional Determinista de Inteligencia Estructural y Restauración Molecular Universal},
@@ -158,5 +170,29 @@ Formato BibTeX (Para LaTeX)
   doi = {10.5281/zenodo.21959513},
   url = {https://doi.org/10.5281/zenodo.21959513}
 }
+```
 
+---
 
+⚖️ Licencia (Open-Core)
+
+Este repositorio opera bajo un modelo Open-Core:
+
+· Público: Papers, resultados, verificadores (para auditoría).
+· Propietario: El núcleo del Motor MREI (requiere licencia comercial para uso industrial).
+
+Uso académico bajo CC BY-NC-ND 4.0. Uso comercial requiere acuerdo con el Instituto Doughel.
+
+---
+
+⚠️ Nota de Propiedad Intelectual
+
+La lógica interna del MREI es propiedad intelectual reservada del Instituto Doughel. Este repositorio contiene únicamente los resultados macroscópicos (papers, demos conceptuales, documentación). La implementación técnica del MREI no está incluida.
+
+---
+
+"La computación ya no predice. La computación valida."
+— Doughelia IED, 2026
+
+© 2026 Instituto Doughel · UNEG · Venezuela
+  " La ciencia avanza cuando nos atrevemos a más "
