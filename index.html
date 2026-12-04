@@ -1,344 +1,540 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Sinapsis Computacional: Un Paradigma de Aprendizaje sin Crecimiento - Instituto Doughel">
-    <meta name="author" content="Douglas Helvesio Urbina Duque">
-    <meta name="keywords" content="Sinapsis Computacional, DouSan, IED, Matemática Iterativa, IA, Edge Computing, Instituto Doughel">
-    <title>Sinapsis Computacional | Instituto Doughel</title>
-    
-    <script type="application/ld+json">
-    {
-        "@context": "https://schema.org",
-        "@type": "ScholarlyArticle",
-        "headline": "Sinapsis Computacional: Un Paradigma de Aprendizaje sin Crecimiento",
-        "author": {
-            "@type": "Person",
-            "name": "Douglas Helvesio Urbina Duque",
-            "affiliation": "Instituto Doughel; UNEG",
-            "orcid": "0009-0005-1230-7549"
-        },
-        "datePublished": "2026-11-22",
-        "identifier": "10.5281/zenodo.24408915",
-        "license": "https://creativecommons.org/licenses/by-nc-nd/4.0/"
-    }
-    </script>
-
-    <style>
-        :root {
-            --bg-primary: #0a0e27;
-            --bg-secondary: #151b3d;
-            --bg-card: #1e2547;
-            --text-primary: #e4e7ff;
-            --text-secondary: #a0a8d4;
-            --accent: #6c63ff;
-            --accent-hover: #8b83ff;
-            --success: #00d4aa;
-            --border: #2a3166;
-            --shadow: rgba(0, 0, 0, 0.3);
-        }
-
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: var(--bg-primary);
-            color: var(--text-primary);
-            line-height: 1.6;
-            overflow-x: hidden;
-        }
-
-        header {
-            background: linear-gradient(135deg, var(--bg-secondary) 0%, var(--bg-primary) 100%);
-            padding: 3rem 1rem;
-            text-align: center;
-            border-bottom: 2px solid var(--accent);
-            position: relative;
-        }
-
-        header h1 {
-            font-size: 2.5rem;
-            margin-bottom: 0.5rem;
-            background: linear-gradient(135deg, var(--accent), var(--success));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-
-        header .subtitle { font-size: 1.2rem; color: var(--text-secondary); margin-bottom: 1rem; }
-        header .author { font-size: 1rem; color: var(--text-secondary); }
-        header .author a { color: var(--accent); text-decoration: none; }
-
-        nav {
-            background: var(--bg-secondary);
-            padding: 1rem;
-            position: sticky;
-            top: 0;
-            z-index: 100;
-            border-bottom: 1px solid var(--border);
-        }
-
-        nav ul { list-style: none; display: flex; justify-content: center; flex-wrap: wrap; gap: 1.5rem; }
-        nav a { color: var(--text-primary); text-decoration: none; font-weight: 500; transition: color 0.3s; }
-        nav a:hover { color: var(--accent); }
-
-        main { max-width: 1000px; margin: 0 auto; padding: 2rem 1rem; }
-        section { margin-bottom: 3rem; }
-        section h2 { font-size: 2rem; margin-bottom: 1rem; color: var(--accent); border-bottom: 2px solid var(--border); padding-bottom: 0.5rem; }
-        p { margin-bottom: 1rem; color: var(--text-secondary); }
-
-        .card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; margin: 2rem 0; }
-        .card { background: var(--bg-card); padding: 1.5rem; border-radius: 12px; border: 1px solid var(--border); }
-        .card h4 { color: var(--accent); margin-bottom: 0.5rem; font-size: 1.2rem; }
-
-        .metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1rem; margin: 2rem 0; }
-        .metric { background: var(--bg-card); padding: 1.5rem; border-radius: 12px; text-align: center; border: 1px solid var(--border); }
-        .metric-value { font-size: 2.5rem; font-weight: bold; color: var(--success); }
-        .metric-label { color: var(--text-secondary); font-size: 0.9rem; }
-
-        .btn { display: inline-block; padding: 0.8rem 1.5rem; background: var(--accent); color: white; text-decoration: none; border-radius: 8px; font-weight: 500; margin-top: 1rem; transition: background 0.3s; }
-        .btn:hover { background: var(--accent-hover); }
-
-        footer { background: var(--bg-secondary); padding: 2rem 1rem; text-align: center; border-top: 2px solid var(--border); margin-top: 3rem; }
-        footer p { color: var(--text-secondary); margin-bottom: 0.5rem; }
-        footer a { color: var(--accent); text-decoration: none; }
-
-        /* Chat Widget */
-        .chat-widget { position: fixed; bottom: 20px; right: 20px; z-index: 1000; }
-        .chat-button { width: 60px; height: 60px; border-radius: 50%; background: var(--accent); border: none; cursor: pointer; box-shadow: 0 4px 15px var(--shadow); display: flex; align-items: center; justify-content: center; transition: transform 0.3s; }
-        .chat-button:hover { transform: scale(1.1); }
-        .chat-button svg { width: 30px; height: 30px; fill: white; }
-        
-        .chat-window {
-            position: absolute; bottom: 80px; right: 0; width: 320px; max-width: 90vw; height: 450px;
-            background: var(--bg-card); border-radius: 12px; box-shadow: 0 10px 40px var(--shadow);
-            display: none; flex-direction: column; overflow: hidden; border: 1px solid var(--border);
-        }
-        .chat-window.active { display: flex; }
-        .chat-header { background: var(--accent); padding: 1rem; color: white; font-weight: bold; display: flex; justify-content: space-between; align-items: center; }
-        .chat-close { background: none; border: none; color: white; font-size: 1.5rem; cursor: pointer; }
-        .chat-messages { flex: 1; overflow-y: auto; padding: 1rem; display: flex; flex-direction: column; gap: 10px; }
-        .message { padding: 0.8rem; border-radius: 8px; max-width: 85%; font-size: 0.95rem; }
-        .message.bot { background: var(--bg-secondary); align-self: flex-start; }
-        .message.user { background: var(--accent); color: white; align-self: flex-end; }
-        .chat-input { display: flex; padding: 1rem; border-top: 1px solid var(--border); }
-        .chat-input input { flex: 1; padding: 0.8rem; border: 1px solid var(--border); border-radius: 8px; background: var(--bg-secondary); color: var(--text-primary); outline: none; }
-        .chat-input button { margin-left: 0.5rem; padding: 0.8rem 1.2rem; background: var(--accent); color: white; border: none; border-radius: 8px; cursor: pointer; font-weight: bold; }
-
-        @media (max-width: 768px) {
-            header h1 { font-size: 1.8rem; }
-            .chat-window { width: 100%; right: 0; bottom: 0; border-radius: 0; }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Duqueana Core — Asistente Científico</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+    background: #0a0e1a;
+    color: #e2e8f0;
+    min-height: 100vh;
+    line-height: 1.6;
+  }
+  header {
+    background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
+    padding: 40px 20px;
+    text-align: center;
+    border-bottom: 2px solid #6366f1;
+  }
+  header h1 {
+    font-size: 32px;
+    background: linear-gradient(90deg, #818cf8, #c084fc, #f472b6);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 8px;
+  }
+  header p { color: #94a3b8; font-size: 15px; }
+  header .orcid { color: #64748b; font-size: 12px; margin-top: 8px; }
+  .container { max-width: 1200px; margin: 0 auto; padding: 20px; }
+  nav {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin: 20px 0;
+  }
+  nav button {
+    background: #1e293b;
+    color: #cbd5e1;
+    border: 1px solid #334155;
+    padding: 10px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: all 0.2s;
+  }
+  nav button:hover { background: #334155; border-color: #6366f1; }
+  nav button.activo { background: #6366f1; color: white; border-color: #6366f1; }
+  .seccion { display: none; }
+  .seccion.activa { display: block; }
+  .card {
+    background: #111827;
+    border: 1px solid #1f2937;
+    border-left: 4px solid #6366f1;
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 15px;
+    transition: transform 0.2s;
+  }
+  .card:hover { transform: translateY(-2px); border-left-color: #818cf8; }
+  .card h3 { color: #818cf8; margin-bottom: 8px; font-size: 17px; }
+  .card .doi {
+    font-family: 'Courier New', monospace;
+    color: #67e8f9;
+    font-size: 12px;
+    margin: 6px 0;
+    word-break: break-all;
+  }
+  .card .doi a { color: #67e8f9; text-decoration: none; }
+  .card .doi a:hover { text-decoration: underline; }
+  .card .desc { color: #94a3b8; font-size: 14px; }
+  .card .tag {
+    display: inline-block;
+    background: #1e1b4b;
+    color: #c084fc;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 11px;
+    margin-top: 8px;
+  }
+  /* Conversador */
+  .chat-container {
+    background: #111827;
+    border: 1px solid #1f2937;
+    border-radius: 12px;
+    overflow: hidden;
+    margin-top: 20px;
+  }
+  .chat-header {
+    background: #1e1b4b;
+    padding: 15px 20px;
+    border-bottom: 1px solid #312e81;
+  }
+  .chat-header h2 { color: #c084fc; font-size: 16px; }
+  .chat-header p { color: #94a3b8; font-size: 12px; margin-top: 4px; }
+  .chat-mensajes {
+    height: 450px;
+    overflow-y: auto;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .mensaje {
+    max-width: 85%;
+    padding: 12px 16px;
+    border-radius: 12px;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+  .mensaje.user {
+    align-self: flex-end;
+    background: #6366f1;
+    color: white;
+    border-bottom-right-radius: 4px;
+  }
+  .mensaje.bot {
+    align-self: flex-start;
+    background: #1e293b;
+    color: #e2e8f0;
+    border-bottom-left-radius: 4px;
+    border: 1px solid #334155;
+  }
+  .mensaje.bot .fuente {
+    display: block;
+    font-size: 11px;
+    color: #67e8f9;
+    margin-top: 8px;
+    font-family: monospace;
+  }
+  .chat-input {
+    display: flex;
+    gap: 10px;
+    padding: 15px 20px;
+    background: #0f172a;
+    border-top: 1px solid #1f2937;
+  }
+  .chat-input input {
+    flex: 1;
+    padding: 12px 16px;
+    border-radius: 8px;
+    border: 1px solid #334155;
+    background: #1e293b;
+    color: #e2e8f0;
+    font-size: 14px;
+    outline: none;
+  }
+  .chat-input input:focus { border-color: #6366f1; }
+  .chat-input button {
+    padding: 12px 24px;
+    background: #6366f1;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 14px;
+  }
+  .chat-input button:hover { background: #818cf8; }
+  .chat-sugerencias {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 0 20px 15px;
+  }
+  .chat-sugerencias button {
+    background: #1e293b;
+    color: #94a3b8;
+    border: 1px solid #334155;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    cursor: pointer;
+  }
+  .chat-sugerencias button:hover { background: #334155; color: #e2e8f0; }
+  footer {
+    text-align: center;
+    padding: 30px 20px;
+    color: #64748b;
+    font-size: 12px;
+    border-top: 1px solid #1f2937;
+    margin-top: 40px;
+  }
+  footer a { color: #818cf8; text-decoration: none; }
+  .badge {
+    display: inline-block;
+    background: #1e1b4b;
+    color: #c084fc;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    margin: 4px;
+  }
+  @media (max-width: 600px) {
+    header h1 { font-size: 24px; }
+    .container { padding: 15px; }
+    .chat-mensajes { height: 350px; }
+  }
+</style>
 </head>
 <body>
-    <header>
-        <h1>Sinapsis Computacional</h1>
-        <p class="subtitle">Un Paradigma de Aprendizaje sin Crecimiento de Parámetros</p>
-        <p class="author">
-            Por <a href="https://orcid.org/0009-0005-1230-7549" target="_blank">Douglas Helvesio Urbina Duque</a> | 
-            Instituto Doughel · UNEG, Venezuela
-        </p>
-    </header>
 
-    <nav>
-        <ul>
-            <li><a href="#resumen">Resumen</a></li>
-            <li><a href="#metodologia">Metodología</a></li>
-            <li><a href="#resultados">Resultados</a></li>
-            <li><a href="#dousan">Unidad DouSan</a></li>
-            <li><a href="#referencias">Referencias</a></li>
-        </ul>
-    </nav>
+<header>
+  <h1>🧬 Duqueana Core</h1>
+  <p>Asistente Científico · Instituto Doughel</p>
+  <p class="orcid">Prof. Douglas Helvesio Urbina Duque · ORCID 0009-0005-1230-7549 · UNEG, Venezuela</p>
+</header>
 
-    <main>
-        <section id="resumen">
-            <h2>📄 Resumen</h2>
-            <p>
-                La inteligencia artificial contemporánea enfrenta una barrera crítica: el crecimiento exponencial de parámetros 
-                para adquirir nuevo conocimiento, lo que genera altos costos computacionales y el fenómeno del "olvido catastrófico".
-            </p>
-            <p>
-                Este trabajo introduce el concepto de <strong>Sinapsis Computacional</strong>, un paradigma inspirado en la 
-                neuroplasticidad biológica, donde un sistema puede adquirir y representar nuevos conocimientos reconfigurando 
-                las relaciones entre un conjunto fijo de unidades de memoria estructural —denominadas <strong>Unidades DouSan</strong>—, 
-                sin añadir nuevas unidades al sistema.
-            </p>
-            <p>
-                Demostramos conceptual y experimentalmente que es posible lograr un aprendizaje efectivo con un crecimiento 
-                de huella de memoria del <strong>0.00%</strong>, estableciendo las bases para una IA de alta eficiencia, 
-                ejecutable en hardware de recursos limitados y con soberanía de datos.
-            </p>
-        </section>
+<div class="container">
+  <nav>
+    <button class="activo" onclick="mostrarSeccion('inicio')">🏠 Inicio</button>
+    <button onclick="mostrarSeccion('conversador')">💬 Conversador</button>
+    <button onclick="mostrarSeccion('papers')">📄 Papers</button>
+    <button onclick="mostrarSeccion('hitos')">🏆 Hitos</button>
+    <button onclick="mostrarSeccion('repos')">📦 Repositorios</button>
+  </nav>
 
-        <section id="metodologia">
-            <h2>🔬 Metodología</h2>
-            <p>El paradigma se basa en dos componentes fundamentales:</p>
-            <div class="card-grid">
-                <div class="card">
-                    <h4>Unidad DouSan</h4>
-                    <p>La unidad técnica fundamental del IED. Representa un bloque de conocimiento de capacidad fija e inmutable.</p>
-                </div>
-                <div class="card">
-                    <h4>Sinapsis Computacional</h4>
-                    <p>Mecanismo mediante el cual el sistema reconfigura sus interrelaciones para representar nuevos dominios sin alterar su contenido base.</p>
-                </div>
-            </div>
-            <p>
-                Todo el sistema opera bajo el marco de <strong>matemática iterativa</strong>, el pilar teórico del Instituto Doughel, que permite la reconfiguración de las unidades sin alterar su contenido base.
-            </p>
-        </section>
-
-        <section id="resultados">
-            <h2>📊 Resultados</h2>
-            <div class="metrics">
-                <div class="metric">
-                    <div class="metric-value">0.00%</div>
-                    <div class="metric-label">Crecimiento de Memoria</div>
-                </div>
-                <div class="metric">
-                    <div class="metric-value">1,000</div>
-                    <div class="metric-label">Unidades Fijas</div>
-                </div>
-                <div class="metric">
-                    <div class="metric-value">42</div>
-                    <div class="metric-label">Iteraciones</div>
-                </div>
-                <div class="metric">
-                    <div class="metric-value">1.0000</div>
-                    <div class="metric-label">Alineación Final</div>
-                </div>
-            </div>
-            <p>
-                El sistema logra representar nuevo conocimiento con una precisión equivalente a la del estado inicial, 
-                manteniendo el número total de unidades constante. El crecimiento de la huella de memoria es del 0.00%.
-            </p>
-        </section>
-
-        <section id="dousan">
-            <h2>🧠 Unidad DouSan</h2>
-            <p>
-                La Unidad DouSan es la unidad técnica fundamental del IED (Inteligencia Estructural Dougheliana). 
-                Representa un bloque de conocimiento de capacidad fija e inmutable, diseñado para resolver 
-                los problemas tradicionales de almacenamiento, latencia y alucinaciones en los sistemas de IA.
-            </p>
-            <p>
-                A diferencia de los modelos tradicionales, el sistema basado en DouSan opera bajo el principio 
-                de reconfiguración: el conocimiento no reside en la acumulación, sino en la dinámica de sus interrelaciones.
-            </p>
-        </section>
-
-        <section id="referencias">
-            <h2>📚 Referencias y Acceso</h2>
-            <div class="card-grid">
-                <div class="card">
-                    <h4>📄 Paper en Zenodo</h4>
-                    <p>DOI: 10.5281/zenodo.24408915</p>
-                    <a href="https://doi.org/10.5281/zenodo.24408915" target="_blank" class="btn">Ver Publicación</a>
-                </div>
-                <div class="card">
-                    <h4>💻 Código en GitHub</h4>
-                    <p>Repositorio: sinapsis-computacional-demo</p>
-                    <a href="https://github.com/dougheliano-beep/sinapsis-computacional-demo" target="_blank" class="btn">Ver Código</a>
-                </div>
-                <div class="card">
-                    <h4>👤 Autor</h4>
-                    <p>ORCID: 0009-0005-1230-7549</p>
-                    <a href="https://orcid.org/0009-0005-1230-7549" target="_blank" class="btn">Ver ORCID</a>
-                </div>
-            </div>
-        </section>
-    </main>
-
-    <footer>
-        <p><strong>Instituto Doughel</strong> · Universidad Nacional Experimental de Guayana (UNEG), Venezuela</p>
-        <p>© 2026 Douglas Helvesio Urbina Duque. Licencia: CC BY-NC-ND 4.0</p>
-        <p>
-            <a href="https://doi.org/10.5281/zenodo.24408915">DOI: 10.5281/zenodo.24408915</a> | 
-            <a href="https://orcid.org/0009-0005-1230-7549">ORCID</a>
-        </p>
-    </footer>
-
-    <!-- Chat Widget -->
-    <div class="chat-widget">
-        <button class="chat-button" id="chatToggle" aria-label="Abrir chat">
-            <svg viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 14H6l-2 2V4h16v12z"/></svg>
-        </button>
-        <div class="chat-window" id="chatWindow">
-            <div class="chat-header">
-                <span>Asistente Doughel</span>
-                <button class="chat-close" id="chatClose">×</button>
-            </div>
-            <div class="chat-messages" id="chatMessages">
-                <div class="message bot">¡Hola! Soy el asistente del Instituto Doughel. ¿En qué puedo ayudarte sobre la Sinapsis Computacional?</div>
-            </div>
-            <div class="chat-input">
-                <input type="text" id="chatInput" placeholder="Escribe tu pregunta...">
-                <button id="chatSend">Enviar</button>
-            </div>
-        </div>
+  <!-- INICIO -->
+  <div id="inicio" class="seccion activa">
+    <div class="card">
+      <h3>¿Qué es Duqueana Core?</h3>
+      <p class="desc">Duqueana Core es el ecosistema científico que sostiene a Doughelia IED. Incluye bioestructura (Tríada de Oro, Alzheimer, ΦX174), computación post-clásica (MREI, DouSan, Sinapsis, Gestión de Memoria), demostraciones matemáticas, y química computacional.</p>
+      <span class="tag">Open-Core</span>
+      <span class="tag">CC BY-NC-ND 4.0</span>
     </div>
 
-    <script>
-        const chatToggle = document.getElementById('chatToggle');
-        const chatWindow = document.getElementById('chatWindow');
-        const chatClose = document.getElementById('chatClose');
-        const chatInput = document.getElementById('chatInput');
-        const chatSend = document.getElementById('chatSend');
-        const chatMessages = document.getElementById('chatMessages');
+    <div class="card">
+      <h3>Pilares del ecosistema</h3>
+      <p class="desc">• <strong>MREI:</strong> Motor de resolución exacta iterativa (caja negra)</p>
+      <p class="desc">• <strong>DouSan:</strong> Unidad atómica de datos (~128 bytes)</p>
+      <p class="desc">• <strong>Sinapsis Computacional:</strong> Aprendizaje sin crecimiento</p>
+      <p class="desc">• <strong>Gestión de Memoria IED:</strong> Streaming para hardware limitado</p>
+      <p class="desc">• <strong>Coherencia Estructural:</strong> Principio unificador</p>
+    </div>
+  </div>
 
-        const knowledgeBase = {
-            'sinapsis': 'La Sinapsis Computacional es el paradigma mediante el cual el sistema adquiere nuevo conocimiento sin añadir memoria al sistema.',
-            'dousan': 'La Unidad DouSan es la unidad técnica fundamental del IED. Es un bloque de capacidad fija e inmutable.',
-            'ied': 'IED significa Inteligencia Estructural Dougheliana. Es la arquitectura base del Instituto Doughel.',
-            'crecimiento': 'El sistema logra un crecimiento de memoria del 0.00%. Aprende reconfigurando, no acumulando.',
-            'mrei': 'El Motor MREI es el núcleo propietario del IED. Sus detalles internos son tecnología cerrada del Instituto Doughel.',
-            'doi': 'El DOI del paper es 10.5281/zenodo.24408915. Puedes acceder en Zenodo.',
-            'autor': 'El autor es Douglas Helvesio Urbina Duque, del Instituto Doughel y la UNEG, Venezuela.',
-            'iterativa': 'Todo el sistema opera bajo el marco de matemática iterativa, permitiendo la reconfiguración sin alterar el contenido base.',
-            'edge': 'El sistema está diseñado para ejecutarse en hardware de recursos limitados (Edge Computing).',
-            'hola': '¡Hola! Soy el asistente del Instituto Doughel. ¿En qué puedo ayudarte?',
-            'gracias': '¡De nada! Estoy aquí para ayudarte.',
-            'default': 'Disculpa, no tengo información específica sobre eso. Puedes preguntar sobre Sinapsis Computacional, DouSan, IED o visitar el paper en Zenodo.'
-        };
+  <!-- CONVERSADOR -->
+  <div id="conversador" class="seccion">
+    <div class="chat-container">
+      <div class="chat-header">
+        <h2>💬 Conversador Duqueana Core</h2>
+        <p>Búsqueda estructural determinista · Corpus público · Sin alucinaciones</p>
+      </div>
+      <div class="chat-mensajes" id="chatMensajes">
+        <div class="mensaje bot">
+          Hola, soy el asistente de Duqueana Core. Puedo responder sobre el ecosistema: papers, DOIs, hitos, repositorios, Tríada de Oro, Sinapsis, Gestión de Memoria, Química Computacional, Demostraciones Matemáticas. ¿Qué quieres saber?
+        </div>
+      </div>
+      <div class="chat-sugerencias">
+        <button onclick="preguntarSugerencia('¿Qué es el MREI?')">¿Qué es el MREI?</button>
+        <button onclick="preguntarSugerencia('¿Cuáles son los papers publicados?')">Papers publicados</button>
+        <button onclick="preguntarSugerencia('¿Qué es la Tríada de Oro?')">Tríada de Oro</button>
+        <button onclick="preguntarSugerencia('¿Qué es la Sinapsis Computacional?')">Sinapsis</button>
+        <button onclick="preguntarSugerencia('¿Qué es la Gestión de Memoria IED?')">Gestión de Memoria</button>
+        <button onclick="preguntarSugerencia('¿Qué es el MREI Demostrador?')">Demostraciones</button>
+        <button onclick="preguntarSugerencia('¿Quién es Douglas Urbina?')">¿Quién es el autor?</button>
+      </div>
+      <div class="chat-input">
+        <input type="text" id="chatInput" placeholder="Escribe tu pregunta..." onkeypress="if(event.key==='Enter') enviarMensaje()">
+        <button onclick="enviarMensaje()">Enviar</button>
+      </div>
+    </div>
+  </div>
 
-        function findResponse(input) {
-            const lowerInput = input.toLowerCase();
-            for (const [keyword, response] of Object.entries(knowledgeBase)) {
-                if (keyword !== 'default' && lowerInput.includes(keyword)) return response;
-            }
-            return knowledgeBase['default'];
-        }
+  <!-- PAPERS -->
+  <div id="papers" class="seccion">
+    <div class="card">
+      <h3>Doughelia IED — Arquitectura</h3>
+      <p class="doi">DOI: <a href="https://doi.org/10.5281/zenodo.23682021" target="_blank">10.5281/zenodo.23682021</a></p>
+      <span class="tag">Arquitectura</span>
+    </div>
+    <div class="card">
+      <h3>DouSan — Unidad Atómica IED de Datos</h3>
+      <p class="doi">DOI: <a href="https://doi.org/10.5281/zenodo.23964700" target="_blank">10.5281/zenodo.23964700</a></p>
+      <span class="tag">DouSan</span>
+    </div>
+    <div class="card">
+      <h3>Índice de Equilibrio Estructural (C)</h3>
+      <p class="doi">DOI: <a href="https://doi.org/10.5281/zenodo.24179269" target="_blank">10.5281/zenodo.24179269</a></p>
+      <span class="tag">Métrica</span>
+    </div>
+    <div class="card">
+      <h3>GBS — Hafniano para N=70</h3>
+      <p class="doi">DOI: <a href="https://doi.org/10.5281/zenodo.24252640" target="_blank">10.5281/zenodo.24252640</a></p>
+      <span class="tag">Hito</span>
+    </div>
+    <div class="card">
+      <h3>Escalabilidad Polinomial (5 dominios)</h3>
+      <p class="doi">DOI: <a href="https://doi.org/10.5281/zenodo.24256152" target="_blank">10.5281/zenodo.24256152</a></p>
+      <span class="tag">Paper paraguas</span>
+    </div>
+    <div class="card">
+      <h3>Sinapsis Computacional</h3>
+      <p class="doi">DOI: <a href="https://doi.org/10.5281/zenodo.24406905" target="_blank">10.5281/zenodo.24406905</a></p>
+      <span class="tag">Aprendizaje</span>
+    </div>
+    <div class="card">
+      <h3>Gestión de Memoria Dirigida por IED</h3>
+      <p class="doi">DOI: <a href="https://doi.org/10.5281/zenodo.24447458" target="_blank">10.5281/zenodo.24447458</a></p>
+      <span class="tag">Hardware</span>
+    </div>
+    <div class="card">
+      <h3>Coherencia Estructural — Paper unificador</h3>
+      <p class="doi">DOI: <a href="https://doi.org/10.5281/zenodo.24573589" target="_blank">10.5281/zenodo.24573589</a></p>
+      <span class="tag">Principio</span>
+    </div>
+    <div class="card">
+      <h3>Química Computacional con Hardware Clásico (v2)</h3>
+      <p class="doi">DOI: <a href="https://doi.org/10.5281/zenodo.24662019" target="_blank">10.5281/zenodo.24662019</a></p>
+      <span class="tag">Química</span>
+    </div>
+    <div class="card">
+      <h3>MREI Demostrador (v4)</h3>
+      <p class="doi">DOI: <a href="https://doi.org/10.5281/zenodo.24815122" target="_blank">10.5281/zenodo.24815122</a></p>
+      <span class="tag">Demostraciones</span>
+    </div>
+  </div>
 
-        function addMessage(text, isUser) {
-            const messageDiv = document.createElement('div');
-            messageDiv.className = `message ${isUser ? 'user' : 'bot'}`;
-            messageDiv.textContent = text;
-            chatMessages.appendChild(messageDiv);
-            chatMessages.scrollTop = chatMessages.scrollHeight;
-        }
+  <!-- HITOS -->
+  <div id="hitos" class="seccion">
+    <div class="card">
+      <h3>🏆 GBS — Hafniano para N=70</h3>
+      <p class="desc">El MREI calcula el hafniano de GBS para N=70 en 18.57 segundos, donde la fuerza bruta requeriría 3.8×10³² años. Ventaja: 6.46×10²⁹x.</p>
+      <span class="tag">DOI 24252640</span>
+    </div>
+    <div class="card">
+      <h3>🏆 Sinapsis Computacional</h3>
+      <p class="desc">100 conceptos nuevos representados sin añadir Doulitas. Crecimiento de memoria: 0.00%. Calidad de recuperación: 100%.</p>
+      <span class="tag">DOI 24406905</span>
+    </div>
+    <div class="card">
+      <h3>🏆 Gestión de Memoria IED</h3>
+      <p class="desc">Modelos de 8 GB en hardware de 4 GB. Reducción del 71% de RAM activa.</p>
+      <span class="tag">DOI 24447458</span>
+    </div>
+    <div class="card">
+      <h3>🏆 Química Computacional con Hardware Clásico</h3>
+      <p class="desc">6 moléculas (H₂, LiH, BeH₂, H₂O, CH₄, NH₃) con convergencia a valores FCI/STO-3G. Error < 1e-10 Ha. "No es un método superior. Es un método que consigue los mismos resultados con hardware clásico."</p>
+      <span class="tag">DOI 24662019</span>
+    </div>
+    <div class="card">
+      <h3>🏆 MREI Demostrador (v4)</h3>
+      <p class="desc">8 demostraciones verificadas, descubrimiento automático de propiedades y demostraciones completas, lógica de orden superior, pedagogía (3 niveles).</p>
+      <span class="tag">DOI 24815122</span>
+    </div>
+    <div class="card">
+      <h3>🏆 Tríada de Oro</h3>
+      <p class="desc">Cáncer (p53-R175H, 0.91), Malaria (PfCRT, 0.89), Diabetes T2 (Amilina, 0.86). "Cuando un motor resuelve tres enfermedades con la misma geometría, ya no es un algoritmo: es un campo."</p>
+      <span class="tag">Bioestructura</span>
+    </div>
+  </div>
 
-        function handleSend() {
-            const input = chatInput.value.trim();
-            if (!input) return;
-            addMessage(input, true);
-            chatInput.value = '';
-            setTimeout(() => addMessage(findResponse(input), false), 500);
-        }
+  <!-- REPOSITORIOS -->
+  <div id="repos" class="seccion">
+    <div class="card">
+      <h3>📦 Doughelia IED</h3>
+      <p class="desc">Repositorio de los 4 solvers blindados: N-Damas, ABC, TSP, Mochila.</p>
+      <p class="desc"><a href="https://github.com/dougheliano-beep/doughelia-core" target="_blank" style="color:#818cf8;">github.com/dougheliano-beep/doughelia-core</a></p>
+      <span class="tag">4 solvers</span>
+    </div>
+    <div class="card">
+      <h3>📦 Duqueana Core</h3>
+      <p class="desc">Repositorio principal: bioestructura, papers, hitos, demostraciones.</p>
+      <p class="desc"><a href="https://github.com/dougheliano-beep/DUQUEANA--CORE-" target="_blank" style="color:#818cf8;">github.com/dougheliano-beep/DUQUEANA--CORE-</a></p>
+      <span class="tag">Papers + hitos</span>
+    </div>
+    <div class="card">
+      <h3>🌐 Portal institucional</h3>
+      <p class="desc">Portal del Instituto Doughel con todos los DOIs y recursos.</p>
+      <p class="desc"><a href="https://doughelinst-bygtwdbf.manus.space" target="_blank" style="color:#818cf8;">doughelinst-bygtwdbf.manus.space</a></p>
+    </div>
+  </div>
+</div>
 
-        chatToggle.addEventListener('click', () => chatWindow.classList.toggle('active'));
-        chatClose.addEventListener('click', () => chatWindow.classList.remove('active'));
-        chatSend.addEventListener('click', handleSend);
-        chatInput.addEventListener('keypress', (e) => { if (e.key === 'Enter') handleSend(); });
+<footer>
+  <p>Instituto Doughel · UNEG · Venezuela</p>
+  <p style="margin-top:8px;">© 2026 Prof. Douglas Helvesio Urbina Duque · ORCID 0009-0005-1230-7549</p>
+  <p style="margin-top:8px;">El método interno del MREI es propiedad intelectual reservada. Este portal solo expone resultados públicos.</p>
+</footer>
 
-        document.querySelectorAll('nav a').forEach(anchor => {
-            anchor.addEventListener('click', function(e) {
-                e.preventDefault();
-                const target = document.querySelector(this.getAttribute('href'));
-                if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-            });
-        });
-    </script>
+<script>
+// ─────────────────────────────────────────────────────────────
+// Corpus público (sin revelar el MREI)
+// ─────────────────────────────────────────────────────────────
+const CORPUS = [
+  {
+    terminos: ['mrei', 'motor', 'método', 'metodo'],
+    respuesta: 'El MREI es el motor de resolución estructural del ecosistema. Es una caja negra auditable: se valida por su comportamiento (resultados verificables, SAG, SHA-256), no por revelar su lógica interna. Es propiedad intelectual del Instituto Doughel.',
+    fuente: 'DOI 10.5281/zenodo.23682021'
+  },
+  {
+    terminos: ['dousan', 'unidad', 'atómica', 'atomica', 'datos'],
+    respuesta: 'DouSan es la Unidad Atómica de Datos (~128 bytes). Comprime modelos de lenguaje (8 GB → 2 GB en disco) y reduce el consumo de RAM en un 81%. DOI 10.5281/zenodo.23964700.',
+    fuente: 'DOI 10.5281/zenodo.23964700'
+  },
+  {
+    terminos: ['índice c', 'indice c', 'equilibrio', 'métrica', 'metrica'],
+    respuesta: 'El Índice de Equilibrio Estructural (C) mide la distancia euclidiana al cuadrado respecto al punto ideal (100,100,100) entre Memoria, Velocidad y Calidad. Mejora del 87-89%. DOI 10.5281/zenodo.24179269.',
+    fuente: 'DOI 10.5281/zenodo.24179269'
+  },
+  {
+    terminos: ['gbs', 'hafniano', 'bosones', 'gaussianos'],
+    respuesta: 'El MREI calcula el hafniano de GBS para N=70 en 18.57 segundos, donde la fuerza bruta requeriría 3.8×10^32 años. Ventaja: 6.46e29x. DOI 10.5281/zenodo.24252640.',
+    fuente: 'DOI 10.5281/zenodo.24252640'
+  },
+  {
+    terminos: ['escalabilidad', 'polinomial', 'np', '5 dominios'],
+    respuesta: 'El MREI escala en tiempo polinomial en 5 dominios (Damas, ABC, TSP, Mochila, GBS) donde la fuerza bruta escala factorialmente. DOI 10.5281/zenodo.24256152.',
+    fuente: 'DOI 10.5281/zenodo.24256152'
+  },
+  {
+    terminos: ['sinapsis', 'aprendizaje', 'crecimiento', 'reorganiza'],
+    respuesta: 'La Sinapsis Computacional demuestra que un sistema puede aprender reorganizando relaciones entre un conjunto fijo de unidades, sin añadir nuevas. Crecimiento de memoria: 0.00%. Calidad de recuperación: 100%. DOI 10.5281/zenodo.24406905.',
+    fuente: 'DOI 10.5281/zenodo.24406905'
+  },
+  {
+    terminos: ['gestión de memoria', 'gestion de memoria', 'streaming', 'hardware'],
+    respuesta: 'La Gestión de Memoria Dirigida por IED permite ejecutar modelos de 8 GB en hardware de 4 GB, con reducción del 71% de RAM activa. DOI 10.5281/zenodo.24447458.',
+    fuente: 'DOI 10.5281/zenodo.24447458'
+  },
+  {
+    terminos: ['coherencia', 'estructural', 'principio', 'unificador'],
+    respuesta: 'La Coherencia Estructural es el principio unificador: la coherencia estructural es más poderosa que la fuerza bruta. La reorganización de relaciones permite alcanzar resultados que la acumulación de recursos no puede. DOI 10.5281/zenodo.24573589.',
+    fuente: 'DOI 10.5281/zenodo.24573589'
+  },
+  {
+    terminos: ['química', 'quimica', 'moléculas', 'moleculas', 'h2', 'lih', 'h2o'],
+    respuesta: 'La Química Computacional con Hardware Clásico calcula la energía del estado fundamental de 6 moléculas (H₂, LiH, BeH₂, H₂O, CH₄, NH₃) con convergencia a valores FCI/STO-3G. Error < 1e-10 Ha. DOI 10.5281/zenodo.24662019.',
+    fuente: 'DOI 10.5281/zenodo.24662019'
+  },
+  {
+    terminos: ['demostrador', 'demostraciones', 'matemáticas', 'matematicas', 'inducción', 'induccion'],
+    respuesta: 'El MREI Demostrador verifica, descubre y enseña demostraciones matemáticas. 8 demostraciones verificadas, cuantificadores de primer y segundo orden, inducción estructural, pedagogía (3 niveles). DOI 10.5281/zenodo.24815122.',
+    fuente: 'DOI 10.5281/zenodo.24815122'
+  },
+  {
+    terminos: ['tríada', 'triada', 'oro', 'p53', 'malaria', 'diabetes', 'amilina'],
+    respuesta: 'La Tríada de Oro: Cáncer (p53-R175H, 0.91), Malaria (PfCRT, 0.89), Diabetes T2 (Amilina, 0.86). "Cuando un motor resuelve tres enfermedades con la misma geometría, ya no es un algoritmo: es un campo."',
+    fuente: 'Bioestructura'
+  },
+  {
+    terminos: ['douglas', 'urbina', 'duque', 'autor', 'quién es', 'quien es', 'orcid'],
+    respuesta: 'El Prof. Douglas Helvesio Urbina Duque (ORCID 0009-0005-1230-7549) es el autor del ecosistema Duqueana Core y Doughelia IED. Es Lcdo. en Educación, mención Matemática (ULA), y Profesor Honorario por mérito de la UNEG (Resolución N° CU-O-08-481).',
+    fuente: 'ORCID 0009-0005-1230-7549'
+  },
+  {
+    terminos: ['papers', 'publicaciones', 'doi', 'dois'],
+    respuesta: 'Papers publicados: Doughelia IED (23682021), DouSan (23964700), Índice C (24179269), GBS (24252640), Escalabilidad (24256152), Sinapsis (24406905), Gestión de Memoria IED (24447458), Coherencia Estructural (24573589), Química Computacional (24662019), MREI Demostrador (24815122).',
+    fuente: 'Múltiples DOIs'
+  },
+  {
+    terminos: ['repositorio', 'github', 'repo'],
+    respuesta: 'Repositorios: Doughelia IED (github.com/dougheliano-beep/doughelia-core) con los 4 solvers; Duqueana Core (github.com/dougheliano-beep/DUQUEANA--CORE-) con papers e hitos. El portal institucional es doughelinst-bygtwdbf.manus.space.',
+    fuente: 'GitHub'
+  },
+  {
+    terminos: ['hola', 'buenos días', 'buenas', 'saludo'],
+    respuesta: 'Hola. Soy el asistente de Duqueana Core. Puedo responder sobre el MREI, DouSan, la Tríada de Oro, Sinapsis, Gestión de Memoria, Química Computacional, Demostraciones Matemáticas, papers, repositorios. ¿Qué quieres saber?',
+    fuente: 'Duqueana Core'
+  }
+];
+
+// ─────────────────────────────────────────────────────────────
+// Lógica del conversador
+// ─────────────────────────────────────────────────────────────
+function buscarRespuesta(consulta) {
+  const q = consulta.toLowerCase().trim();
+  if (!q) return null;
+
+  let mejor = null;
+  let mejorScore = 0;
+
+  for (const item of CORPUS) {
+    let score = 0;
+    for (const termino of item.terminos) {
+      if (q.includes(termino.toLowerCase())) {
+        score += termino.length;
+      }
+    }
+    if (score > mejorScore) {
+      mejorScore = score;
+      mejor = item;
+    }
+  }
+
+  return mejor;
+}
+
+function agregarMensaje(texto, tipo, fuente) {
+  const cont = document.getElementById('chatMensajes');
+  const div = document.createElement('div');
+  div.className = `mensaje ${tipo}`;
+  div.innerHTML = texto + (fuente ? `<span class="fuente">📚 ${fuente}</span>` : '');
+  cont.appendChild(div);
+  cont.scrollTop = cont.scrollHeight;
+}
+
+function enviarMensaje() {
+  const input = document.getElementById('chatInput');
+  const consulta = input.value.trim();
+  if (!consulta) return;
+
+  agregarMensaje(consulta, 'user');
+  input.value = '';
+
+  setTimeout(() => {
+    const resultado = buscarRespuesta(consulta);
+    if (resultado) {
+      agregarMensaje(resultado.respuesta, 'bot', resultado.fuente);
+    } else {
+      agregarMensaje(
+        'No encontré información sobre eso en el corpus público. Puedo responder sobre: MREI, DouSan, Tríada de Oro, Sinapsis, Gestión de Memoria, Química Computacional, Demostraciones Matemáticas, papers, repositorios. ¿Puedes reformular tu pregunta?',
+        'bot',
+        'Corpus público'
+      );
+    }
+  }, 300);
+}
+
+function preguntarSugerencia(texto) {
+  document.getElementById('chatInput').value = texto;
+  enviarMensaje();
+}
+
+// ─────────────────────────────────────────────────────────────
+// Navegación
+// ─────────────────────────────────────────────────────────────
+function mostrarSeccion(id) {
+  document.querySelectorAll('.seccion').forEach(s => s.classList.remove('activa'));
+  document.querySelectorAll('nav button').forEach(b => b.classList.remove('activo'));
+  document.getElementById(id).classList.add('activa');
+  event.target.classList.add('activo');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+</script>
+
 </body>
 </html>
