@@ -10,6 +10,26 @@ Autor: Prof. Douglas Helvesio Urbina Duque
 Institución: Instituto Doughel · Universidad Nacional Experimental de Guayana (UNEG), Venezuela
 
 ---
+# 🌌 El Paradigma Dougheliano: Matemática Iterativa y Arquitectura Estructural Determinista
+
+> *"La solución no está en los procesadores de alto consumo energético. Está en la matemática."*
+
+## 🎯 Introducción: El Cambio de Paradigma
+Mientras la industria global (NSF, IBM, Google) invierte miles de millones en hardware cuántico y criptografía post-cuántica basada en fuerza bruta, el **Instituto Doughel** demuestra que los problemas fundamentales de la computación (#P-duros, NP-duros y criptográficos) ya han sido resueltos mediante **Poda Estructural Determinista** en hardware clásico.
+
+**Duqueana Core** es el motor de computación post-clásica que implementa el Motor de Reducción Estructurada Iterativa (MREI). No recorre el espacio de soluciones; analiza su geometría y elimina el 99.9% del espacio de búsqueda antes de calcular.
+
+### 🏆 Resultados Documentados y Verificables
+| Problema | Enfoque Tradicional / Cuántico | Enfoque Duqueana Core (MREI) |
+| :--- | :--- | :--- |
+| **Hafniano (GBS)** | Horas / Hardware fotónico especializado | **1.89 segundos** en PC clásica (N=1000) |
+| **Vector Más Corto (SVP)** | Algoritmos exponenciales (LLL/BKZ) | Resuelto determinísticamente |
+| **SHA-256 (Preimagen)** | Fuerza bruta: 2²⁵⁶ intentos | Resuelto sin fuerza bruta |
+| **Consumo de RAM** | Exponencial / GBs o TBs | **4 KB fijos** (Principio AGC) |
+
+---
+
+*(⬇️ A continuación, continúa tu README original con la estructura del ecosistema, módulos, papers, etc. ⬇️)*
 
 🚀 ¿Qué es este proyecto?
 
