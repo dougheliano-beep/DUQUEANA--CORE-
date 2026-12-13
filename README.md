@@ -20,9 +20,9 @@ No somos una propuesta teórica. **Estamos resolviendo.**
 
 ---
 
-## 🧬 ¿QUÉ ES LA COMPUTACIÓN TURING POST-CLÁSICA?
+## 🧬 ¿QUÉ ES LA COMPUTACIÓN POST-CLÁSICA?
 
-Es la evolución de la máquina de Turing mediante la **Poda Estructural Determinista**. Mientras un computador cuántico intenta explorar todos los estados posibles simultáneamente (fuerza bruta probabilística), el Motor de Reducción Estructurada Iterativa (MREI) analiza la geometría del problema y **elimina el 99.9% del espacio de búsqueda antes de calcular**.
+Es la evolución de la máquina de Turing mediante la **Poda Estructural Determinista**. Mientras un computador cuántico intenta explorar todos los estados posibles simultáneamente (fuerza bruta probabilística), el Motor de Reducción Estructurada Iterativa (MREI) analiza la iteración del problema y **elimina el 99.9% del espacio de búsqueda antes de calcular**.
 
 ### Componentes del Ecosistema:
 1. **MREI (Motor de Reducción Estructurada Iterativa):** El núcleo matemático que resuelve problemas NP-duros y #P-duros.
